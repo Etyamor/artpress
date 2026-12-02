@@ -59,7 +59,6 @@ The newsletter subscribe section is included in the footer by default. Submissio
 == Changelog ==
 
 = 1.6.0 =
-* Custom code snippets (JS, CSS, HTML) at head start/end and body start/end
 * WebMCP: read-only tools for in-browser AI agents (search, latest articles, categories, read article), off by default
 
 = 1.5.0 =

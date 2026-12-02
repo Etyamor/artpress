@@ -18,7 +18,8 @@ interface ToolError {
 }
 
 const settings = window.artpressWebMcp;
-const modelContext = document.modelContext;
+// Current drafts use document.modelContext; earlier Chrome builds used navigator.modelContext.
+const modelContext = document.modelContext ?? navigator.modelContext;
 
 const READ_ONLY: WebMcpToolAnnotations = { readOnlyHint: true };
 

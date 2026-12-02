@@ -123,7 +123,7 @@ msgstr ""
 msgid "Release information is not available right now."
 msgstr ""
 
-#: inc/webmcp.php:257
+#: inc/webmcp.php:276
 msgid "Article not found."
 msgstr ""
 
@@ -185,11 +185,11 @@ msgstr ""
 msgid "Get the latest posts delivered straight to your inbox."
 msgstr ""
 
-#: template-parts/footer/subscribe.php:25
+#: template-parts/footer/subscribe.php:28
 msgid "Your email address"
 msgstr ""
 
-#: template-parts/footer/subscribe.php:32
+#: template-parts/footer/subscribe.php:35
 msgid "Subscribe"
 msgstr ""
 

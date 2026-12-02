@@ -43,7 +43,13 @@ class SettingsSanitizeTest extends TestCase {
             'infinite_article'       => false,
             'infinite_article_limit' => 5,
             'webmcp'                 => false,
+            'webmcp_origin_trial'    => '',
         ], artpress_general_sanitize([]));
+    }
+
+    public function test_general_origin_trial_token_keeps_only_base64() {
+        $clean = artpress_general_sanitize(['webmcp_origin_trial' => " Ab+c/9=\n\"><script>x</script> "]);
+        $this->assertSame('Ab+c/9=scriptx/script', $clean['webmcp_origin_trial']);
     }
 
     public function test_general_checkboxes_become_booleans() {

@@ -229,4 +229,64 @@ class WebMcpTest extends TestCase {
             ['name' => 'World & Politics', 'slug' => 'world', 'count' => 12, 'url' => 'https://example.com/category/world/'],
         ], artpress_webmcp_rest_categories());
     }
+
+    // ----- Declarative forms -----
+
+    private function searchBlockHtml(): string {
+        return '<form role="search" method="get" action="https://example.com/" class="wp-block-search">'
+            . '<label for="s1">Search</label><input id="s1" type="search" name="s" required />'
+            . '<button type="submit">Search</button></form>';
+    }
+
+    public function test_search_form_untouched_when_disabled() {
+        Functions\when('get_option')->justReturn([]);
+        $this->assertSame($this->searchBlockHtml(), artpress_webmcp_annotate_search_form($this->searchBlockHtml()));
+    }
+
+    public function test_search_form_becomes_autosubmit_tool() {
+        Functions\when('get_option')->justReturn(['webmcp' => true]);
+        Functions\stubEscapeFunctions();
+
+        $html = artpress_webmcp_annotate_search_form($this->searchBlockHtml());
+
+        $this->assertMatchesRegularExpression('/<form toolname="search_site" tooldescription="[^"]+" toolautosubmit role="search"/', $html);
+        $this->assertStringContainsString('<input toolparamdescription="Search keywords." id="s1"', $html);
+        $this->assertSame($html, artpress_webmcp_annotate_search_form($html), 'Must not annotate twice.');
+    }
+
+    public function test_search_form_without_s_field_only_gets_form_attrs() {
+        Functions\when('get_option')->justReturn(['webmcp' => true]);
+        Functions\stubEscapeFunctions();
+
+        $html = artpress_webmcp_annotate_search_form('<form><input name="q"></form>');
+
+        $this->assertStringContainsString('toolname="search_site"', $html);
+        $this->assertStringNotContainsString('toolparamdescription', $html);
+    }
+
+    public function test_form_attrs_without_autosubmit() {
+        Functions\when('get_option')->justReturn(['webmcp' => true]);
+        Functions\stubEscapeFunctions();
+
+        $this->assertSame(
+            ' toolname="subscribe_newsletter" tooldescription="Say &quot;hi&quot;"',
+            artpress_webmcp_form_attrs('subscribe_newsletter', 'Say "hi"')
+        );
+        $this->assertSame(' toolparamdescription="Email"', artpress_webmcp_param_attr('Email'));
+    }
+
+    // ----- Origin trial -----
+
+    public function test_origin_trial_meta() {
+        Functions\stubEscapeFunctions();
+
+        Functions\when('get_option')->justReturn(['webmcp' => true, 'webmcp_origin_trial' => 'AbC+/=']);
+        $this->assertSame('<meta http-equiv="origin-trial" content="AbC+/=">' . "\n", artpress_webmcp_origin_trial_meta());
+
+        Functions\when('get_option')->justReturn(['webmcp' => true]);
+        $this->assertSame('', artpress_webmcp_origin_trial_meta());
+
+        Functions\when('get_option')->justReturn(['webmcp' => false, 'webmcp_origin_trial' => 'AbC']);
+        $this->assertSame('', artpress_webmcp_origin_trial_meta());
+    }
 }
