@@ -45,6 +45,19 @@ function artpress_count_words(string $text): int {
 }
 
 /**
+ * Estimated reading time in whole minutes (minimum 1).
+ *
+ * @param int|WP_Post|null $post_id Post; defaults to the current post.
+ */
+function artpress_reading_minutes($post_id = null): int {
+    $content = (string) get_post_field('post_content', $post_id);
+    $text    = html_entity_decode(wp_strip_all_tags(strip_shortcodes($content)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $wpm     = max(1, (int) apply_filters('artpress_reading_time_wpm', 200));
+
+    return max(1, (int) ceil(artpress_count_words($text) / $wpm));
+}
+
+/**
  * Get estimated reading time for a post.
  *
  * Words / 200 per minute (filter `artpress_reading_time_wpm`), rounded up,
@@ -53,10 +66,7 @@ function artpress_count_words(string $text): int {
  * @param int|WP_Post|null $post_id Post; defaults to the current post.
  */
 function artpress_reading_time($post_id = null) {
-    $content = (string) get_post_field('post_content', $post_id);
-    $text    = html_entity_decode(wp_strip_all_tags(strip_shortcodes($content)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-    $wpm     = max(1, (int) apply_filters('artpress_reading_time_wpm', 200));
-    $minutes = max(1, (int) ceil(artpress_count_words($text) / $wpm));
+    $minutes = artpress_reading_minutes($post_id);
 
     return sprintf(
         /* translators: %d: reading time in minutes. */

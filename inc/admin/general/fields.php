@@ -13,6 +13,7 @@ function artpress_general_render_fields() {
     $share_linkedin         = $opts['share_linkedin'] ?? true;
     $infinite_article        = $opts['infinite_article'] ?? false;
     $infinite_article_limit  = $opts['infinite_article_limit'] ?? 5;
+    $webmcp                  = $opts['webmcp'] ?? false;
 
     ?>
     <table class="form-table">
@@ -61,6 +62,16 @@ function artpress_general_render_fields() {
                         <input type="number" name="artpress_general[infinite_article_limit]" value="<?php echo esc_attr($infinite_article_limit); ?>" min="1" max="20" style="width: 60px;">
                     </label>
                 </fieldset>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">WebMCP</th>
+            <td>
+                <label>
+                    <input type="checkbox" name="artpress_general[webmcp]" value="1" <?php checked($webmcp); ?>>
+                    Expose read-only tools to in-browser AI agents (search, latest, categories, read article)
+                </label>
+                <p class="description">Experimental browser API (Chrome, behind a flag / origin trial). Adds public read-only endpoints under <code>/wp-json/artpress/v1/</code>.</p>
             </td>
         </tr>
     </table>

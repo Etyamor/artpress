@@ -9,6 +9,10 @@ class WP_Post {
     public $ID = 0;
     public $post_type = 'post';
     public $post_date = '2026-01-01 00:00:00';
+    public $post_status = 'publish';
+    public $post_password = '';
+    public $post_author = 0;
+    public $post_content = '';
 
     public function __construct(array $props = []) {
         foreach ($props as $key => $value) {
@@ -20,6 +24,7 @@ class WP_Post {
 class WP_Term {
     public $term_id = 0;
     public $name = '';
+    public $slug = '';
     public $count = 0;
 
     public function __construct(array $props = []) {

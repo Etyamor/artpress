@@ -65,7 +65,7 @@ msgstr "Información legal del pie de página"
 msgid "Sidebar"
 msgstr "Barra lateral"
 
-#: inc/setup.php:63
+#: inc/setup.php:73
 #. translators: %d: reading time in minutes.
 msgid "%d min"
 msgid_plural "%d min"
@@ -128,6 +128,10 @@ msgstr "Ver la versión en GitHub"
 msgid "Release information is not available right now."
 msgstr "La información de la versión no está disponible en este momento."
 
+#: inc/webmcp.php:257
+msgid "Article not found."
+msgstr "Artículo no encontrado."
+
 #: template-parts/index.php:10
 msgid " — Page %d"
 msgstr " — Página %d"
@@ -141,7 +145,7 @@ msgstr "Últimas publicaciones"
 msgid "Search results for: %s"
 msgstr "Resultados de búsqueda para: %s"
 
-#: template-parts/index.php:87
+#: template-parts/index.php:88
 msgid "No posts found."
 msgstr "No se encontraron publicaciones."
 

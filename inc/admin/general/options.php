@@ -24,5 +24,7 @@ function artpress_general_sanitize($input) {
         ? max(1, min(20, intval($input['infinite_article_limit'])))
         : 5;
 
+    $clean['webmcp'] = !empty($input['webmcp']);
+
     return $clean;
 }
