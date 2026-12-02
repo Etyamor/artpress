@@ -65,12 +65,21 @@ add_action('wp_enqueue_scripts', function() use ($artpress_vite_is_production) {
         return $tag;
     }, 10, 2);
 
+    $script_handle = $artpress_vite_is_production ? 'vite-' . sanitize_title('resources/scripts/scripts.ts') : 'theme-scripts';
+
     // Infinite article data for single posts
     if (is_singular('post') && artpress_infinite_enabled()) {
-        $general_opts  = get_option('artpress_general', []);
-        $script_handle = $artpress_vite_is_production ? 'vite-' . sanitize_title('resources/scripts/scripts.ts') : 'theme-scripts';
+        $general_opts = get_option('artpress_general', []);
         wp_localize_script($script_handle, 'artpressInfinite', [
             'limit' => intval($general_opts['infinite_article_limit'] ?? 5),
+        ]);
+    }
+
+    // WebMCP tools (resources/scripts/modules/webmcp.ts)
+    if (artpress_webmcp_enabled()) {
+        wp_localize_script($script_handle, 'artpressWebMcp', [
+            'restUrl' => esc_url_raw(rest_url(ARTPRESS_WEBMCP_NAMESPACE . '/')),
+            'postId'  => is_singular('post') ? get_the_ID() : 0,
         ]);
     }
 });

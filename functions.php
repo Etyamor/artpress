@@ -14,5 +14,6 @@ require_once get_template_directory() . '/inc/infinite-article.php';
 require_once get_template_directory() . '/inc/ads-compat.php';
 require_once get_template_directory() . '/inc/archive-ads.php';
 require_once get_template_directory() . '/inc/custom-code.php';
+require_once get_template_directory() . '/inc/webmcp.php';
 require_once get_template_directory() . '/inc/updater.php';
 require_once get_template_directory() . '/inc/admin/settings.php';

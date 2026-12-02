@@ -42,6 +42,7 @@ class SettingsSanitizeTest extends TestCase {
             'share_linkedin'         => false,
             'infinite_article'       => false,
             'infinite_article_limit' => 5,
+            'webmcp'                 => false,
         ], artpress_general_sanitize([]));
     }
 

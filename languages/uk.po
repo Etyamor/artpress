@@ -66,7 +66,7 @@ msgstr "Правова інформація футера"
 msgid "Sidebar"
 msgstr "Бічна панель"
 
-#: inc/setup.php:63
+#: inc/setup.php:73
 #. translators: %d: reading time in minutes.
 msgid "%d min"
 msgid_plural "%d min"
@@ -130,6 +130,10 @@ msgstr "Переглянути реліз на GitHub"
 msgid "Release information is not available right now."
 msgstr "Інформація про реліз зараз недоступна."
 
+#: inc/webmcp.php:257
+msgid "Article not found."
+msgstr "Статтю не знайдено."
+
 #: template-parts/index.php:10
 msgid " — Page %d"
 msgstr " — Сторінка %d"
@@ -143,7 +147,7 @@ msgstr "Останні публікації"
 msgid "Search results for: %s"
 msgstr "Результати пошуку для: %s"
 
-#: template-parts/index.php:87
+#: template-parts/index.php:88
 msgid "No posts found."
 msgstr "Публікацій не знайдено."
 

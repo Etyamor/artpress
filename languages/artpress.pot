@@ -63,7 +63,7 @@ msgid "Sidebar"
 msgstr ""
 
 #. translators: %d: reading time in minutes.
-#: inc/setup.php:63
+#: inc/setup.php:73
 msgid "%d min"
 msgid_plural "%d min"
 msgstr[0] ""
@@ -123,6 +123,10 @@ msgstr ""
 msgid "Release information is not available right now."
 msgstr ""
 
+#: inc/webmcp.php:257
+msgid "Article not found."
+msgstr ""
+
 #. translators: %d: page number.
 #: template-parts/index.php:10
 msgid " — Page %d"
@@ -137,7 +141,7 @@ msgstr ""
 msgid "Search results for: %s"
 msgstr ""
 
-#: template-parts/index.php:87
+#: template-parts/index.php:88
 msgid "No posts found."
 msgstr ""
 
