@@ -24,7 +24,17 @@ function artpress_general_sanitize($input) {
         ? max(1, min(20, intval($input['infinite_article_limit'])))
         : 5;
 
-    $clean['webmcp'] = !empty($input['webmcp']);
+    $clean['webmcp']              = !empty($input['webmcp']);
+    $clean['webmcp_origin_trial'] = artpress_sanitize_origin_trial_token($input['webmcp_origin_trial'] ?? '');
 
     return $clean;
+}
+
+/**
+ * Chrome origin-trial tokens are base64; drop anything else (whitespace, quotes, tags).
+ *
+ * @param mixed $token Raw token.
+ */
+function artpress_sanitize_origin_trial_token($token): string {
+    return (string) preg_replace('#[^A-Za-z0-9+/=]#', '', (string) $token);
 }

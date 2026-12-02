@@ -23,6 +23,25 @@ function artpress_webmcp_enabled(): bool {
     return (bool) apply_filters('artpress_webmcp_enabled', !empty($opts['webmcp']));
 }
 
+/**
+ * Origin-trial <meta> that turns WebMCP on in Chrome for this origin, or '' when unset.
+ */
+function artpress_webmcp_origin_trial_meta(): string {
+    if (!artpress_webmcp_enabled()) {
+        return '';
+    }
+
+    $opts  = get_option('artpress_general', []);
+    $token = (string) apply_filters('artpress_webmcp_origin_trial_token', (string) ($opts['webmcp_origin_trial'] ?? ''));
+
+    return '' === $token ? '' : '<meta http-equiv="origin-trial" content="' . esc_attr($token) . '">' . "\n";
+}
+
+// Early in <head>: the trial must be active before scripts touch document.modelContext.
+add_action('wp_head', function () {
+    echo artpress_webmcp_origin_trial_meta(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper.
+}, 1);
+
 add_action('rest_api_init', function () {
     if (!artpress_webmcp_enabled()) {
         return;
@@ -343,3 +362,82 @@ function artpress_webmcp_rest_categories(): array {
         ];
     }, $terms));
 }
+
+/*
+ * Declarative WebMCP: forms annotated with toolname/tooldescription become tools the
+ * browser registers itself (fields → input schema, toolparamdescription → description).
+ */
+
+const ARTPRESS_WEBMCP_SEARCH_TOOL    = 'search_site';
+const ARTPRESS_WEBMCP_SUBSCRIBE_TOOL = 'subscribe_newsletter';
+
+/**
+ * Attributes that turn a <form> into a WebMCP tool, or '' when WebMCP is off.
+ *
+ * Returned already escaped, with a leading space, ready to print inside the tag.
+ *
+ * @param string $name        Tool name.
+ * @param string $description What the tool does (agent-facing).
+ * @param bool   $autosubmit  Let the agent submit; otherwise the user must press the button.
+ */
+function artpress_webmcp_form_attrs(string $name, string $description, bool $autosubmit = false): string {
+    if (!artpress_webmcp_enabled()) {
+        return '';
+    }
+
+    $attrs = sprintf(' toolname="%s" tooldescription="%s"', esc_attr($name), esc_attr($description));
+
+    return $autosubmit ? $attrs . ' toolautosubmit' : $attrs;
+}
+
+/**
+ * toolparamdescription attribute for a form field, or '' when WebMCP is off.
+ *
+ * @param string $description Field description (agent-facing).
+ */
+function artpress_webmcp_param_attr(string $description): string {
+    return artpress_webmcp_enabled() ? sprintf(' toolparamdescription="%s"', esc_attr($description)) : '';
+}
+
+/**
+ * Annotate a WordPress search form (core/search block or get_search_form()).
+ *
+ * Plain string insertion instead of WP_HTML_Tag_Processor, which needs WP 6.2.
+ *
+ * @param string $html Search form markup.
+ */
+function artpress_webmcp_annotate_search_form(string $html): string {
+    if (false === stripos($html, '<form') || false !== stripos($html, 'toolname=')) {
+        return $html;
+    }
+
+    $form_attrs = artpress_webmcp_form_attrs(
+        ARTPRESS_WEBMCP_SEARCH_TOOL,
+        'Open this news site\'s search results page for a query (navigates the page). To get matching articles as data instead, use search_articles.',
+        true
+    );
+    if ('' === $form_attrs) {
+        return $html;
+    }
+
+    $html = preg_replace('/<form\b/i', '<form' . $form_attrs, $html, 1);
+
+    return preg_replace(
+        '/<input\b(?=[^>]*\bname=["\']s["\'])/i',
+        '<input' . artpress_webmcp_param_attr('Search keywords.'),
+        $html,
+        1
+    );
+}
+
+add_filter('render_block', function ($html, $block) {
+    if (($block['blockName'] ?? '') !== 'core/search' || !is_string($html)) {
+        return $html;
+    }
+
+    return artpress_webmcp_annotate_search_form($html);
+}, 10, 2);
+
+add_filter('get_search_form', function ($html) {
+    return is_string($html) ? artpress_webmcp_annotate_search_form($html) : $html;
+});

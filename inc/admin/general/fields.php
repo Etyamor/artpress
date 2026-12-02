@@ -14,6 +14,7 @@ function artpress_general_render_fields() {
     $infinite_article        = $opts['infinite_article'] ?? false;
     $infinite_article_limit  = $opts['infinite_article_limit'] ?? 5;
     $webmcp                  = $opts['webmcp'] ?? false;
+    $webmcp_origin_trial     = $opts['webmcp_origin_trial'] ?? '';
 
     ?>
     <table class="form-table">
@@ -71,7 +72,12 @@ function artpress_general_render_fields() {
                     <input type="checkbox" name="artpress_general[webmcp]" value="1" <?php checked($webmcp); ?>>
                     Expose read-only tools to in-browser AI agents (search, latest, categories, read article)
                 </label>
-                <p class="description">Experimental browser API (Chrome, behind a flag / origin trial). Adds public read-only endpoints under <code>/wp-json/artpress/v1/</code>.</p>
+                <p class="description">Experimental browser API (Chrome, behind a flag / origin trial). Adds public read-only endpoints under <code>/wp-json/artpress/v1/</code> and annotates the search and subscribe forms.</p>
+                <fieldset style="margin-top: 10px; padding-left: 24px;">
+                    <label style="display: block; margin-bottom: 4px;" for="artpress-webmcp-origin-trial">Origin trial token</label>
+                    <input type="text" id="artpress-webmcp-origin-trial" name="artpress_general[webmcp_origin_trial]" value="<?php echo esc_attr($webmcp_origin_trial); ?>" class="large-text code" autocomplete="off">
+                    <p class="description">Register this site's origin for the WebMCP origin trial at <a href="https://developer.chrome.com/origintrials/" target="_blank" rel="noopener">Chrome Origin Trials</a> and paste the token. It enables WebMCP for all Chrome visitors (and Lighthouse / PageSpeed Insights audits) without a flag.</p>
+                </fieldset>
             </td>
         </tr>
     </table>

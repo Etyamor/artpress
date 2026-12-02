@@ -36,8 +36,21 @@ declare global {
     registerTool(tool: WebMcpTool, options?: { signal?: AbortSignal }): Promise<void>;
   }
 
+  /** Declarative WebMCP additions (only in supporting browsers). */
+  interface SubmitEvent {
+    /** True when an AI agent invoked the form's tool. */
+    readonly agentInvoked?: boolean;
+    /** Hand the agent the tool result; call after preventDefault(). */
+    respondWith?: (result: Promise<unknown>) => void;
+  }
+
   interface Document {
     /** Present only in browsers implementing WebMCP. */
+    readonly modelContext?: WebMcpModelContext;
+  }
+
+  interface Navigator {
+    /** Older WebMCP builds exposed the API here. */
     readonly modelContext?: WebMcpModelContext;
   }
 

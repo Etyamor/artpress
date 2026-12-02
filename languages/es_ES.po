@@ -128,7 +128,7 @@ msgstr "Ver la versión en GitHub"
 msgid "Release information is not available right now."
 msgstr "La información de la versión no está disponible en este momento."
 
-#: inc/webmcp.php:257
+#: inc/webmcp.php:276
 msgid "Article not found."
 msgstr "Artículo no encontrado."
 
@@ -189,11 +189,11 @@ msgstr "Suscríbete a nuestro boletín"
 msgid "Get the latest posts delivered straight to your inbox."
 msgstr "Recibe las últimas publicaciones directamente en tu bandeja de entrada."
 
-#: template-parts/footer/subscribe.php:25
+#: template-parts/footer/subscribe.php:28
 msgid "Your email address"
 msgstr "Su correo electrónico"
 
-#: template-parts/footer/subscribe.php:32
+#: template-parts/footer/subscribe.php:35
 msgid "Subscribe"
 msgstr "Suscribirse"
 
